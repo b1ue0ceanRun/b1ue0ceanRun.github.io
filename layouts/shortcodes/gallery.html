@@ -1,0 +1,82 @@
+{{- /*
+  相册。每行一张图：文件名 | 说明；空行表示换一排，同一排的图片等高。
+  用法见 content/life/2026-summary.md，dir 是相对 content 的图片目录。
+  a.jpg | 说明
+  b.jpg | 说明
+*/ -}}
+{{- $dir := .Get "dir" -}}
+<div class="gallery">
+{{- range split (replaceRE `\n[ \t]*\n+` "\n\n" (trim (replace .Inner "\r" "") "\n ")) "\n\n" }}
+<div class="gallery-row">
+{{- range split (trim . "\n ") "\n" }}
+{{- $p := split . "|" -}}
+{{- $file := trim (index $p 0) " " -}}
+{{- $cap := trim (delimit (after 1 $p) "|") " " -}}
+{{- $src := printf "%s/%s" $dir $file -}}
+{{- $c := imageConfig (printf "content/%s" $src) -}}
+<a class="gallery-item" href="{{ $src | absURL }}" style="--r:{{ div (float $c.Width) $c.Height }}"><img src="{{ $src | absURL }}" alt="{{ $cap }}" width="{{ $c.Width }}" height="{{ $c.Height }}" loading="lazy"><span class="gallery-cap">{{ $cap }}</span></a>
+{{- end }}
+</div>
+{{- end }}
+</div>
+<dialog class="gallery-box" aria-label="查看大图">
+<img alt="">
+<p></p>
+<button type="button" class="gallery-prev" aria-label="上一张">‹</button>
+<button type="button" class="gallery-next" aria-label="下一张">›</button>
+<button type="button" class="gallery-close" aria-label="关闭">×</button>
+</dialog>
+<style>
+.gallery { display: flex; flex-direction: column; gap: 8px; margin: 1rem 0 2rem; }
+.gallery-row { display: flex; gap: 8px; }
+.gallery .gallery-item { position: relative; flex: var(--r) 1 0; min-width: 0; aspect-ratio: var(--r); overflow: hidden; border-radius: 8px; background: #ddd; cursor: zoom-in; }
+.gallery .gallery-item img { width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; transition: transform .5s ease; }
+.gallery .gallery-item:focus-visible { outline: 3px solid #4a90d9; outline-offset: 2px; }
+.gallery-cap { position: absolute; inset: auto 0 0; padding: 2.8em .9em .75em; color: #fff; font-size: .8rem; line-height: 1.45; background: linear-gradient(transparent, rgba(0,0,0,.72)); }
+@media (hover: hover) { .gallery .gallery-item:hover img { transform: scale(1.04); } }
+@media (max-width: 600px) {
+  .gallery-row { flex-direction: column; }
+  .gallery .gallery-item { flex: none; width: 100%; aspect-ratio: max(var(--r), .8); }
+  .gallery-cap { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .gallery .gallery-item img { transition: none; } }
+.gallery-box { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; box-sizing: border-box; background: rgba(12,12,14,.94); color: #fff; }
+.gallery-box[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.gallery-box img { max-width: 92vw; max-height: 82vh; width: auto; height: auto; margin: 0; border-radius: 6px; }
+.gallery-box p { margin: 0; padding: 0 1.5rem; font-size: .95rem; text-align: center; }
+.gallery-box button { position: absolute; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.gallery-box button:hover { background: rgba(90,90,90,.8); }
+.gallery-prev { left: 12px; top: calc(50% - 22px); }
+.gallery-next { right: 12px; top: calc(50% - 22px); }
+.gallery-close { right: 12px; top: 12px; }
+</style>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling;
+  while (box && box.tagName !== 'DIALOG') box = box.previousElementSibling;
+  if (!box || !box.showModal) return;
+  var items = Array.from(box.previousElementSibling.querySelectorAll('.gallery-item'));
+  var img = box.querySelector('img'), cap = box.querySelector('p'), at = 0;
+  function show(i) {
+    at = (i + items.length) % items.length;
+    var t = items[at].querySelector('img');
+    img.src = items[at].href; img.alt = t.alt; cap.textContent = t.alt;
+  }
+  items.forEach(function (a, i) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); show(i); box.showModal(); document.documentElement.style.overflow = 'hidden';
+    });
+  });
+  box.addEventListener('close', function () { document.documentElement.style.overflow = ''; items[at].focus(); });
+  box.addEventListener('click', function (e) {
+    if (e.target.closest('.gallery-prev')) show(at - 1);
+    else if (e.target.closest('.gallery-next')) show(at + 1);
+    else if (e.target !== img && e.target !== cap) box.close();
+  });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+})();
+</script>

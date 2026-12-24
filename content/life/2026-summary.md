@@ -2,13 +2,15 @@
 title: "2026 年终总结"
 date: 2026-12-19T00:26:10+01:00
 draft: false
+tags:
+  - diary
 ---
 
 ## 序
 
 转眼间, 又是一年圣诞。
 
-今年算是人生的一个重大拐点，这一年发生了太多的事，AI, Secuirty, LLM, Agent ... 这些词每天萦绕在脑中，挥之不去。
+今年算是人生的一个重大拐点，这一年发生了太多的事，AI, Security, LLM, Agent ... 这些词每天萦绕在脑中，挥之不去。
 
 从时光上便是感觉每年都比上一年的自己更成熟和现实了一些，但也更少了一些少年的心境，不知道是好事还是坏事
 
@@ -26,42 +28,24 @@ draft: false
 - 拿到字节offer
 
 ## 一些难忘的记忆
-在斯京打麻将唱K
 
-![alt text](/life/images_2026/IMG_0660.jpg)
+{{< gallery dir="life/images_2026" >}}
+IMG_0660.jpg | 在斯京打麻将唱K
+IMG_1198.jpg | 慕工大入学
 
-慕工大入学
-![alt text](/life/images_2026/IMG_1198.jpg)
+DSC04839.jpg | 非常满意的一张图片（感谢某大摄影师）
+IMG_2185.jpg | 在慕尼黑酒吧看欧冠，虽然拜仁出局了😭
 
-非常满意的一张图片（感谢某大摄影师）
-![alt text](/life/images_2026/DSC04839.jpg)
+DSC05869.jpg | 圣托里尼的夜
+IMG_4748.jpg | 在多洛米蒂对瓶吹酒
 
-在慕尼黑酒吧看欧冠，虽然拜仁出局了😭
-![alt text](/life/images_2026/IMG_2185.jpg)
+IMG_5918.jpg | 坐在慕尼黑hacker桥上思考人生
+IMG_5950.jpg | 慕尼黑室友为我饯行
 
-圣托里尼的夜
-![alt text](/life/images_2026/DSC05869.jpg)
-
-
-
-在多洛米蒂对瓶吹酒。
-![alt text](/life/images_2026/IMG_4748.jpg)
-
-坐在慕尼黑hacker桥上思考人生
-![alt text](/life/images_2026/IMG_5918.jpg)
-
-慕尼黑室友为我践行。
-![alt text](/life/images_2026/IMG_5950.jpg)
-
-在布拉格被周董模仿。
-![alt text](/life/images_2026/1783.jpg)
-
-我们的薄肌黄毛会点AI亮相深圳
-
-![alt text](/life/images_2026/IMG_1902.jpg)
-
-在香港喝酒
-![alt text](/life/images_2026/IMG_6656.jpg)
+1783.jpg | 在布拉格被周董模仿
+IMG_1902.jpg | 我们的薄肌黄毛会点AI亮相深圳
+IMG_6656.jpg | 在香港喝酒
+{{< /gallery >}}
 
 ## 谈一谈看法
 ### PHD or work?
@@ -152,9 +136,9 @@ Q17：如果多年以后回头看 2026 年，你希望自己记住这一年什�
 
 A：这两年，确实饮过了很多不同的酒，看过了最好的风景，结交了很多好友。
 
+Q18：你究竟是在追求自己真正想要的人生，还是在努力成为一个你认为足够优秀、足够成功、足够让别人羡慕的人？
+
+A: 镜花水月，难以分清。
+
 ## 结尾
 我醉倚樓台，翁頭請酒正豪邁；持盞行，人間清愁我初開；我下榻山海，風花雪月入我懷，人生少有快哉，何須論成敗。
-
-<style>
-article img[src*="/images_2026/"] { display: block; width: auto; height: auto; max-width: min(100%, 500px); max-height: 500px; margin: 0.5rem auto; }
-</style>
