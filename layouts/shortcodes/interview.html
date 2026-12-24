@@ -1,0 +1,17 @@
+{{- /* 访谈。每个问题以 "Q1：" 开头单独一行，下面写回答（"A：" 可有可无）。 */ -}}
+{{- $page := .Page -}}
+{{- $text := replaceRE `(?m)^Q(\d+)[：:][ \t]*` "@@Q@@$1|" (replace .Inner "\r" "") -}}
+<div class="interview">
+{{- range after 1 (split $text "@@Q@@") }}
+{{- $no := index (split . "|") 0 -}}
+{{- $body := strings.TrimPrefix (printf "%s|" $no) . -}}
+{{- $q := index (split $body "\n") 0 -}}
+{{- $a := trim (strings.TrimPrefix $q $body) "\n " -}}
+{{- $a = replaceRE `^A[：:][ \t]*` "" $a -}}
+{{- $a = replaceRE `\n` "  \n" $a }}
+<section class="qa">
+<p class="qa-q">{{ $q }}</p>
+<div class="qa-a">{{ $page.RenderString (dict "display" "block") $a }}</div>
+</section>
+{{- end }}
+</div>

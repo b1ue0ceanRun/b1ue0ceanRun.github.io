@@ -1,0 +1,6 @@
+{{- /* 结尾画面：image 是相对 content 的图片路径，每行文字单独成行。 */ -}}
+<div class="ending" style="background-image:url('{{ .Get "image" | absURL }}')">
+<p class="ending-text">
+{{- range split (trim (replace .Inner "\r" "") "\n ") "\n" }}<span>{{ . }}</span>{{ end -}}
+</p>
+</div>
